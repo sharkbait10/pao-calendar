@@ -30,30 +30,6 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Install Playwright
-        run: pip install -r requirements.txt
-
-      # The cache key MUST include the Playwright version. Each release expects a
-      # specific Chromium build, so a version-less key keeps restoring an old
-      # browser, reports a cache hit, and the real binary never gets downloaded.
-      - name: Resolve Playwright version
-        id: pw
-        run: |
-          PW_VERSION=$(pip show playwright | awk '/^Version:/ {print $2}')
-          echo "Playwright $PW_VERSION"
-          echo "version=$PW_VERSION" >> "$GITHUB_OUTPUT"
-
-      - name: Cache Chromium
-        uses: actions/cache@v4
-        with:
-          path: ~/.cache/ms-playwright
-          key: playwright-${{ runner.os }}-${{ steps.pw.outputs.version }}
-
-      # Run unconditionally. With a warm cache the download is skipped in a few
-      # seconds, and it guarantees the binary is actually present.
-      - name: Install Chromium
-        run: playwright install --with-deps chromium
-
       - name: Build calendar
         id: build
         continue-on-error: true

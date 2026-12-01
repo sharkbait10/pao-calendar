@@ -2,10 +2,13 @@
 paobc.gr source: the club's own schedule page, which is the only place that lists
 Greek League (Stoiximan GBL), Super Cup and Greek Cup fixtures alongside EuroLeague.
 
-Why a headless browser: the site is behind a JavaScript proof-of-work challenge.
-A plain HTTP request gets a 503 "Verifying your browser..." page, so urllib and
-requests both come back empty. Chromium runs the challenge script the way any
-visitor's browser does, then the real HTML is available.
+Fetched with plain urllib under an honest, non-browser User-Agent. The site's
+bot challenge ("Verifying your browser") is aimed at browser-like clients: since
+late November 2026 it serves headless Chromium (and any request claiming to be
+Chrome) a 403 page that needs a human click, while a plain client that names
+itself gets the normal 200 page. Do not "fix" a block by spoofing a browser UA -
+that is exactly what gets challenged. If the challenge page ever comes back,
+fetch() raises so the build degrades loudly and keeps the last good fixtures.
 
 Two quirks of the page, both handled below:
   * Fixtures that have been announced but not yet scheduled are rendered with the
@@ -17,9 +20,12 @@ Two quirks of the page, both handled below:
 
 from __future__ import annotations
 
+import html
 import re
 import sys
 import unicodedata
+import urllib.error
+import urllib.request
 from collections import Counter, defaultdict
 from datetime import datetime, timezone
 from zoneinfo import ZoneInfo
@@ -27,7 +33,8 @@ from zoneinfo import ZoneInfo
 ATHENS = ZoneInfo("Europe/Athens")
 BASE = "https://www.paobc.gr/en/schedule/"
 MAX_PAGES = 12          # safety stop; the season listing is ~4 pages
-SETTLE_MS = 4000        # time allowed for the challenge to clear and the page to render
+TIMEOUT_S = 30
+USER_AGENT = "pao-calendar/1.0 (+https://github.com/sharkbait10/pao-calendar)"
 
 CARD_RE = re.compile(
     r'<div class="game relative.*?(?=<div class="game relative|</section>)', re.S
@@ -41,49 +48,53 @@ SCORE_RE = re.compile(r'game__header__score[^>]*>(.*?)</div>', re.S)
 
 
 def _text(value: str) -> str:
-    return re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", value)).strip()
+    # Raw HTML keeps entities (&quot;, &amp;) that a browser's DOM had decoded.
+    return html.unescape(re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", value))).strip()
 
 
 def fetch(skip_competitions: tuple[str, ...] = ("EUROLEAGUE",)) -> list[dict]:
     """
-    Scrape every page of the schedule and return fixtures.
+    Fetch every page of the schedule and return fixtures.
 
     `skip_competitions` drops leagues already covered by a better source - by
     default EuroLeague, which comes from the official feed with full-season dates.
-    Raises ImportError if Playwright is unavailable, so the caller can degrade.
+    Raises RuntimeError on a challenge page or HTTP error, so the caller can degrade.
     """
-    from playwright.sync_api import sync_playwright  # noqa: PLC0415 - optional dependency
-
     pages: list[str] = []
-    with sync_playwright() as playwright:
-        browser = playwright.chromium.launch(args=["--no-sandbox"])
-        page = browser.new_context(
-            user_agent=(
-                "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 "
-                "(KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36"
-            )
-        ).new_page()
-        try:
-            for number in range(1, MAX_PAGES + 1):
-                url = BASE if number == 1 else f"{BASE}page/{number}/"
-                page.goto(url, wait_until="domcontentloaded", timeout=60000)
-                page.wait_for_timeout(SETTLE_MS)
-                html = page.content()
-                if "Verifying your browser" in html:
-                    raise RuntimeError("paobc.gr challenge did not clear")
-                if not CARD_RE.search(html):
-                    break
-                pages.append(html)
-        finally:
-            browser.close()
+    for number in range(1, MAX_PAGES + 1):
+        url = BASE if number == 1 else f"{BASE}page/{number}/"
+        page = _get(url)
+        if page is None:          # 404 past the last page
+            break
+        if "Verifying your browser" in page:
+            raise RuntimeError(f"paobc.gr served its bot challenge for {url}")
+        if not CARD_RE.search(page):
+            break
+        pages.append(page)
 
+    if not pages:
+        raise RuntimeError("paobc.gr returned no schedule cards")
     return _parse_pages(pages, skip_competitions)
+
+
+def _get(url: str) -> str | None:
+    request = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
+    try:
+        with urllib.request.urlopen(request, timeout=TIMEOUT_S) as response:
+            return response.read().decode("utf-8", errors="replace")
+    except urllib.error.HTTPError as error:
+        if error.code == 404 and url != BASE:
+            return None
+        body = error.read().decode("utf-8", errors="replace")
+        if "Verifying your browser" in body:
+            raise RuntimeError(f"paobc.gr served its bot challenge (HTTP {error.code})") from None
+        raise RuntimeError(f"paobc.gr HTTP {error.code} for {url}") from None
 
 
 def _parse_pages(pages: list[str], skip_competitions: tuple[str, ...]) -> list[dict]:
     raw = []
-    for html in pages:
-        for card in CARD_RE.findall(html):
+    for page in pages:
+        for card in CARD_RE.findall(page):
             parsed = _parse_card(card)
             if parsed:
                 raw.append(parsed)

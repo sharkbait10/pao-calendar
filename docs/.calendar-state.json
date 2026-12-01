@@ -1,8 +1,6 @@
 {
-  "updated": "2026-11-30T17:04:36.250535+00:00",
-  "warnings": [
-    "paobc.gr scrape failed (paobc.gr challenge did not clear) - EuroLeague only"
-  ],
+  "updated": "2026-12-01T09:16:23.276686+00:00",
+  "warnings": [],
   "events": {
     "E2026_376@paobc-calendar": {
       "fingerprint": "0bcdaefc4a911a8e",
@@ -155,6 +153,499 @@
     "E2026_7@paobc-calendar": {
       "fingerprint": "6edf40ad3042ff7b",
       "sequence": 1
+    },
+    "paobc-super-cup-panathinaikos-bc-aktor-paok-bc-1@paobc-calendar": {
+      "fingerprint": "a29649a4886c3be0",
+      "sequence": 0
+    },
+    "paobc-stoiximan-gbl-panathinaikos-bc-aktor-vikos-falcons-1@paobc-calendar": {
+      "fingerprint": "24fca47a30d72f71",
+      "sequence": 0
+    },
+    "paobc-stoiximan-gbl-promitheas-patras-vikos-cola-panathinaikos-bc-aktor-1@paobc-calendar": {
+      "fingerprint": "54627cb61d83b0fb",
+      "sequence": 0
+    },
+    "paobc-stoiximan-gbl-panathinaikos-bc-aktor-peristeri-betsson-1@paobc-calendar": {
+      "fingerprint": "aa964477dd0c1e3d",
+      "sequence": 0
+    },
+    "paobc-stoiximan-gbl-panathinaikos-bc-aktor-ask-karditsa-iaponiki-1@paobc-calendar": {
+      "fingerprint": "27a722ad6d18f968",
+      "sequence": 0
+    },
+    "paobc-stoiximan-gbl-aris-bc-panathinaikos-bc-aktor-1@paobc-calendar": {
+      "fingerprint": "6e7f174c1b1a995c",
+      "sequence": 1
+    },
+    "paobc-stoiximan-gbl-aek-bc-panathinaikos-bc-aktor-1@paobc-calendar": {
+      "fingerprint": "fda44d21b8d72ef2",
+      "sequence": 0
+    },
+    "paobc-stoiximan-gbl-panathinaikos-bc-aktor-kolossos-h-hotels-collection-1@paobc-calendar": {
+      "fingerprint": "c575a6ca43904a82",
+      "sequence": 0
+    },
+    "paobc-stoiximan-gbl-panathinaikos-bc-aktor-maroussi-1@paobc-calendar": {
+      "fingerprint": "6ec7c3eef68aca36",
+      "sequence": 0
+    },
+    "paobc-stoiximan-gbl-mykonos-betsson-bc-panathinaikos-bc-aktor-1@paobc-calendar": {
+      "fingerprint": "0603f4f3983dbf16",
+      "sequence": 0
+    },
+    "paobc-stoiximan-gbl-panathinaikos-bc-aktor-iraklis-bc-1@paobc-calendar": {
+      "fingerprint": "0adc7919471d8851",
+      "sequence": 0
+    },
+    "paobc-stoiximan-gbl-panathinaikos-bc-aktor-doxa-lefkadas-elabet-1@paobc-calendar": {
+      "fingerprint": "12084ce56afc0957",
+      "sequence": 0
+    },
+    "paobc-stoiximan-gbl-paok-bc-panathinaikos-bc-aktor-1@paobc-calendar": {
+      "fingerprint": "3778222989aab321",
+      "sequence": 0
+    },
+    "paobc-stoiximan-gbl-panathinaikos-bc-aktor-olympiacos-piraeus-1@paobc-calendar": {
+      "fingerprint": "a51e4277f6ecb673",
+      "sequence": 0
+    },
+    "paobc-stoiximan-gbl-maroussi-panathinaikos-bc-aktor-1@paobc-calendar": {
+      "fingerprint": "b9cf4be603dea047",
+      "sequence": 0
+    },
+    "paobc-stoiximan-gbl-panathinaikos-bc-aktor-promitheas-patras-vikos-cola-1@paobc-calendar": {
+      "fingerprint": "a435b1bef3b5945e",
+      "sequence": 0
+    },
+    "paobc-stoiximan-gbl-panathinaikos-bc-aktor-aek-bc-1@paobc-calendar": {
+      "fingerprint": "b3777d1e9d623f86",
+      "sequence": 0
+    },
+    "paobc-stoiximan-gbl-iraklis-bc-panathinaikos-bc-aktor-1@paobc-calendar": {
+      "fingerprint": "7470799397b75c4d",
+      "sequence": 0
+    },
+    "paobc-stoiximan-gbl-doxa-lefkadas-elabet-panathinaikos-bc-aktor-1@paobc-calendar": {
+      "fingerprint": "b296f329b95e9b8e",
+      "sequence": 0
+    },
+    "paobc-stoiximan-gbl-peristeri-betsson-panathinaikos-bc-aktor-1@paobc-calendar": {
+      "fingerprint": "385fbdf319dfcf83",
+      "sequence": 0
+    },
+    "paobc-stoiximan-gbl-panathinaikos-bc-aktor-aris-bc-1@paobc-calendar": {
+      "fingerprint": "bab11c7df1154bf9",
+      "sequence": 0
+    },
+    "paobc-stoiximan-gbl-kolossos-h-hotels-collection-panathinaikos-bc-aktor-1@paobc-calendar": {
+      "fingerprint": "53cb2d63a470a269",
+      "sequence": 0
+    },
+    "paobc-stoiximan-gbl-panathinaikos-bc-aktor-mykonos-betsson-bc-1@paobc-calendar": {
+      "fingerprint": "bdee8257716fe526",
+      "sequence": 0
+    },
+    "paobc-stoiximan-gbl-olympiacos-piraeus-panathinaikos-bc-aktor-1@paobc-calendar": {
+      "fingerprint": "af901620687be465",
+      "sequence": 0
+    },
+    "paobc-stoiximan-gbl-ask-karditsa-iaponiki-panathinaikos-bc-aktor-1@paobc-calendar": {
+      "fingerprint": "92c626c95cbb504e",
+      "sequence": 0
+    },
+    "paobc-stoiximan-gbl-panathinaikos-bc-aktor-paok-bc-1@paobc-calendar": {
+      "fingerprint": "c8ed9b75a71d22d5",
+      "sequence": 0
+    },
+    "paobc-stoiximan-gbl-alcons-panathinaikos-bc-aktor-1@paobc-calendar": {
+      "fingerprint": "f321d2bc69eea5b8",
+      "sequence": 0
+    }
+  },
+  "last_good": {
+    "paobc": {
+      "fetched": "2026-12-01T09:16:23+00:00",
+      "fixtures": [
+        {
+          "source": "paobc",
+          "competition": "SUPER CUP",
+          "round": "",
+          "start": "2026-09-26T18:00:00+00:00",
+          "home": "PANATHINAIKOS BC AKTOR",
+          "away": "PAOK BC",
+          "venue": "\"A. PAPANDREOU\" - PERISTERI",
+          "home_score": null,
+          "away_score": null,
+          "status": "confirmed",
+          "url": "https://www.paobc.gr/en/schedule/",
+          "key": "paobc-super-cup-panathinaikos-bc-aktor-paok-bc-1"
+        },
+        {
+          "source": "paobc",
+          "competition": "STOIXIMAN GBL",
+          "round": "",
+          "start": "2026-10-04T10:00:00+00:00",
+          "home": "PANATHINAIKOS BC AKTOR",
+          "away": "VIKOS FALCONS",
+          "venue": "TELEKOM CENTER ATHENS",
+          "home_score": null,
+          "away_score": null,
+          "status": "confirmed",
+          "url": "https://www.paobc.gr/en/schedule/",
+          "key": "paobc-stoiximan-gbl-panathinaikos-bc-aktor-vikos-falcons-1"
+        },
+        {
+          "source": "paobc",
+          "competition": "STOIXIMAN GBL",
+          "round": "",
+          "start": "2026-10-10T16:00:00+00:00",
+          "home": "PROMITHEAS PATRAS VIKOS COLA",
+          "away": "PANATHINAIKOS BC AKTOR",
+          "venue": "\"D. TOFALOS\" INDOOR SPORTS HALL",
+          "home_score": null,
+          "away_score": null,
+          "status": "confirmed",
+          "url": "https://www.paobc.gr/en/schedule/",
+          "key": "paobc-stoiximan-gbl-promitheas-patras-vikos-cola-panathinaikos-bc-aktor-1"
+        },
+        {
+          "source": "paobc",
+          "competition": "STOIXIMAN GBL",
+          "round": "",
+          "start": "2026-10-18T10:00:00+00:00",
+          "home": "PANATHINAIKOS BC AKTOR",
+          "away": "PERISTERI BETSSON",
+          "venue": "TELEKOM CENTER ATHENS",
+          "home_score": null,
+          "away_score": null,
+          "status": "confirmed",
+          "url": "https://www.paobc.gr/en/schedule/",
+          "key": "paobc-stoiximan-gbl-panathinaikos-bc-aktor-peristeri-betsson-1"
+        },
+        {
+          "source": "paobc",
+          "competition": "STOIXIMAN GBL",
+          "round": "",
+          "start": "2026-10-24T16:00:00+00:00",
+          "home": "PANATHINAIKOS BC AKTOR",
+          "away": "ASK KARDITSA IAPONIKI",
+          "venue": "TELEKOM CENTER ATHENS",
+          "home_score": null,
+          "away_score": null,
+          "status": "confirmed",
+          "url": "https://www.paobc.gr/en/schedule/",
+          "key": "paobc-stoiximan-gbl-panathinaikos-bc-aktor-ask-karditsa-iaponiki-1"
+        },
+        {
+          "source": "paobc",
+          "competition": "STOIXIMAN GBL",
+          "round": "",
+          "start": "2026-11-01T15:00:00+00:00",
+          "home": "ARIS BC",
+          "away": "PANATHINAIKOS BC AKTOR",
+          "venue": "NICK GALIS HALL",
+          "home_score": null,
+          "away_score": null,
+          "status": "confirmed",
+          "url": "https://www.paobc.gr/en/schedule/",
+          "key": "paobc-stoiximan-gbl-aris-bc-panathinaikos-bc-aktor-1"
+        },
+        {
+          "source": "paobc",
+          "competition": "STOIXIMAN GBL",
+          "round": "",
+          "start": "2026-11-08T11:00:00+00:00",
+          "home": "AEK BC",
+          "away": "PANATHINAIKOS BC AKTOR",
+          "venue": "SUNEL ARENA",
+          "home_score": null,
+          "away_score": null,
+          "status": "confirmed",
+          "url": "https://www.paobc.gr/en/schedule/",
+          "key": "paobc-stoiximan-gbl-aek-bc-panathinaikos-bc-aktor-1"
+        },
+        {
+          "source": "paobc",
+          "competition": "STOIXIMAN GBL",
+          "round": "",
+          "start": "2026-11-15T11:00:00+00:00",
+          "home": "PANATHINAIKOS BC AKTOR",
+          "away": "KOLOSSOS H HOTELS COLLECTION",
+          "venue": "TELEKOM CENTER ATHENS",
+          "home_score": null,
+          "away_score": null,
+          "status": "confirmed",
+          "url": "https://www.paobc.gr/en/schedule/",
+          "key": "paobc-stoiximan-gbl-panathinaikos-bc-aktor-kolossos-h-hotels-collection-1"
+        },
+        {
+          "source": "paobc",
+          "competition": "STOIXIMAN GBL",
+          "round": "",
+          "start": "2026-11-21T15:30:00+00:00",
+          "home": "PANATHINAIKOS BC AKTOR",
+          "away": "MAROUSSI",
+          "venue": "TELEKOM CENTER ATHENS",
+          "home_score": null,
+          "away_score": null,
+          "status": "confirmed",
+          "url": "https://www.paobc.gr/en/schedule/",
+          "key": "paobc-stoiximan-gbl-panathinaikos-bc-aktor-maroussi-1"
+        },
+        {
+          "source": "paobc",
+          "competition": "STOIXIMAN GBL",
+          "round": "",
+          "start": "2026-12-06T13:00:00+00:00",
+          "home": "MYKONOS BETSSON BC",
+          "away": "PANATHINAIKOS BC AKTOR",
+          "venue": "SPORTS INDOOR HALL \"P. HANIOTI\"",
+          "home_score": null,
+          "away_score": null,
+          "status": "confirmed",
+          "url": "https://www.paobc.gr/en/schedule/",
+          "key": "paobc-stoiximan-gbl-mykonos-betsson-bc-panathinaikos-bc-aktor-1"
+        },
+        {
+          "source": "paobc",
+          "competition": "STOIXIMAN GBL",
+          "round": "",
+          "start": "2026-12-13T14:00:00+00:00",
+          "home": "PANATHINAIKOS BC AKTOR",
+          "away": "IRAKLIS BC",
+          "venue": "TELEKOM CENTER ATHENS",
+          "home_score": null,
+          "away_score": null,
+          "status": "confirmed",
+          "url": "https://www.paobc.gr/en/schedule/",
+          "key": "paobc-stoiximan-gbl-panathinaikos-bc-aktor-iraklis-bc-1"
+        },
+        {
+          "source": "paobc",
+          "competition": "STOIXIMAN GBL",
+          "round": "",
+          "start": "2026-12-20T18:00:00+00:00",
+          "home": "PANATHINAIKOS BC AKTOR",
+          "away": "DOXA LEFKADAS ELABET",
+          "venue": "TELEKOM CENTER ATHENS",
+          "home_score": null,
+          "away_score": null,
+          "status": "confirmed",
+          "url": "https://www.paobc.gr/en/schedule/",
+          "key": "paobc-stoiximan-gbl-panathinaikos-bc-aktor-doxa-lefkadas-elabet-1"
+        },
+        {
+          "source": "paobc",
+          "competition": "STOIXIMAN GBL",
+          "round": "",
+          "start": "2026-12-27T15:30:00+00:00",
+          "home": "PAOK BC",
+          "away": "PANATHINAIKOS BC AKTOR",
+          "venue": "PAOK SPORTS ARENA",
+          "home_score": null,
+          "away_score": null,
+          "status": "confirmed",
+          "url": "https://www.paobc.gr/en/schedule/",
+          "key": "paobc-stoiximan-gbl-paok-bc-panathinaikos-bc-aktor-1"
+        },
+        {
+          "source": "paobc",
+          "competition": "STOIXIMAN GBL",
+          "round": "",
+          "start": "2027-01-03T19:00:00+00:00",
+          "home": "PANATHINAIKOS BC AKTOR",
+          "away": "OLYMPIACOS PIRAEUS",
+          "venue": "TELEKOM CENTER ATHENS",
+          "home_score": null,
+          "away_score": null,
+          "status": "confirmed",
+          "url": "https://www.paobc.gr/en/schedule/",
+          "key": "paobc-stoiximan-gbl-panathinaikos-bc-aktor-olympiacos-piraeus-1"
+        },
+        {
+          "source": "paobc",
+          "competition": "STOIXIMAN GBL",
+          "round": "",
+          "start": "2027-01-09T22:00:00+00:00",
+          "home": "MAROUSSI",
+          "away": "PANATHINAIKOS BC AKTOR",
+          "venue": "SAINT THOMAS INDOOR HALL",
+          "home_score": null,
+          "away_score": null,
+          "status": "confirmed",
+          "url": "https://www.paobc.gr/en/schedule/",
+          "key": "paobc-stoiximan-gbl-maroussi-panathinaikos-bc-aktor-1"
+        },
+        {
+          "source": "paobc",
+          "competition": "STOIXIMAN GBL",
+          "round": "",
+          "start": "2027-01-16T22:00:00+00:00",
+          "home": "PANATHINAIKOS BC AKTOR",
+          "away": "PROMITHEAS PATRAS VIKOS COLA",
+          "venue": "TELEKOM CENTER ATHENS",
+          "home_score": null,
+          "away_score": null,
+          "status": "confirmed",
+          "url": "https://www.paobc.gr/en/schedule/",
+          "key": "paobc-stoiximan-gbl-panathinaikos-bc-aktor-promitheas-patras-vikos-cola-1"
+        },
+        {
+          "source": "paobc",
+          "competition": "STOIXIMAN GBL",
+          "round": "",
+          "start": "2027-01-23T22:00:00+00:00",
+          "home": "PANATHINAIKOS BC AKTOR",
+          "away": "AEK BC",
+          "venue": "TELEKOM CENTER ATHENS",
+          "home_score": null,
+          "away_score": null,
+          "status": "confirmed",
+          "url": "https://www.paobc.gr/en/schedule/",
+          "key": "paobc-stoiximan-gbl-panathinaikos-bc-aktor-aek-bc-1"
+        },
+        {
+          "source": "paobc",
+          "competition": "STOIXIMAN GBL",
+          "round": "",
+          "start": "2027-01-30T22:00:00+00:00",
+          "home": "IRAKLIS BC",
+          "away": "PANATHINAIKOS BC AKTOR",
+          "venue": "IVANOFEIO STADIUM",
+          "home_score": null,
+          "away_score": null,
+          "status": "confirmed",
+          "url": "https://www.paobc.gr/en/schedule/",
+          "key": "paobc-stoiximan-gbl-iraklis-bc-panathinaikos-bc-aktor-1"
+        },
+        {
+          "source": "paobc",
+          "competition": "STOIXIMAN GBL",
+          "round": "",
+          "start": "2027-02-06T22:00:00+00:00",
+          "home": "DOXA LEFKADAS ELABET",
+          "away": "PANATHINAIKOS BC AKTOR",
+          "venue": "DIMOTIKO KLEISTO GYMNASTIRIO LEFKADAS",
+          "home_score": null,
+          "away_score": null,
+          "status": "confirmed",
+          "url": "https://www.paobc.gr/en/schedule/",
+          "key": "paobc-stoiximan-gbl-doxa-lefkadas-elabet-panathinaikos-bc-aktor-1"
+        },
+        {
+          "source": "paobc",
+          "competition": "STOIXIMAN GBL",
+          "round": "",
+          "start": "2027-02-13T22:00:00+00:00",
+          "home": "PERISTERI BETSSON",
+          "away": "PANATHINAIKOS BC AKTOR",
+          "venue": "\"A. PAPANDREOU\" SPORTS INDOOR HALL - PERISTERI",
+          "home_score": null,
+          "away_score": null,
+          "status": "confirmed",
+          "url": "https://www.paobc.gr/en/schedule/",
+          "key": "paobc-stoiximan-gbl-peristeri-betsson-panathinaikos-bc-aktor-1"
+        },
+        {
+          "source": "paobc",
+          "competition": "STOIXIMAN GBL",
+          "round": "",
+          "start": "2027-03-06T22:00:00+00:00",
+          "home": "PANATHINAIKOS BC AKTOR",
+          "away": "ARIS BC",
+          "venue": "TELEKOM CENTER ATHENS",
+          "home_score": null,
+          "away_score": null,
+          "status": "confirmed",
+          "url": "https://www.paobc.gr/en/schedule/",
+          "key": "paobc-stoiximan-gbl-panathinaikos-bc-aktor-aris-bc-1"
+        },
+        {
+          "source": "paobc",
+          "competition": "STOIXIMAN GBL",
+          "round": "",
+          "start": "2027-03-13T22:00:00+00:00",
+          "home": "KOLOSSOS H HOTELS COLLECTION",
+          "away": "PANATHINAIKOS BC AKTOR",
+          "venue": "KALLITHEA INDOOR HALL",
+          "home_score": null,
+          "away_score": null,
+          "status": "confirmed",
+          "url": "https://www.paobc.gr/en/schedule/",
+          "key": "paobc-stoiximan-gbl-kolossos-h-hotels-collection-panathinaikos-bc-aktor-1"
+        },
+        {
+          "source": "paobc",
+          "competition": "STOIXIMAN GBL",
+          "round": "",
+          "start": "2027-03-20T22:00:00+00:00",
+          "home": "PANATHINAIKOS BC AKTOR",
+          "away": "MYKONOS BETSSON BC",
+          "venue": "TELEKOM CENTER ATHENS",
+          "home_score": null,
+          "away_score": null,
+          "status": "confirmed",
+          "url": "https://www.paobc.gr/en/schedule/",
+          "key": "paobc-stoiximan-gbl-panathinaikos-bc-aktor-mykonos-betsson-bc-1"
+        },
+        {
+          "source": "paobc",
+          "competition": "STOIXIMAN GBL",
+          "round": "",
+          "start": "2027-03-27T22:00:00+00:00",
+          "home": "OLYMPIACOS PIRAEUS",
+          "away": "PANATHINAIKOS BC AKTOR",
+          "venue": "SUNEL ARENA",
+          "home_score": null,
+          "away_score": null,
+          "status": "confirmed",
+          "url": "https://www.paobc.gr/en/schedule/",
+          "key": "paobc-stoiximan-gbl-olympiacos-piraeus-panathinaikos-bc-aktor-1"
+        },
+        {
+          "source": "paobc",
+          "competition": "STOIXIMAN GBL",
+          "round": "",
+          "start": "2027-04-03T21:00:00+00:00",
+          "home": "ASK KARDITSA IAPONIKI",
+          "away": "PANATHINAIKOS BC AKTOR",
+          "venue": "KARDITSA SPORTS HALL \"G. BOUROUSIS\"",
+          "home_score": null,
+          "away_score": null,
+          "status": "confirmed",
+          "url": "https://www.paobc.gr/en/schedule/",
+          "key": "paobc-stoiximan-gbl-ask-karditsa-iaponiki-panathinaikos-bc-aktor-1"
+        },
+        {
+          "source": "paobc",
+          "competition": "STOIXIMAN GBL",
+          "round": "",
+          "start": "2027-04-10T21:00:00+00:00",
+          "home": "PANATHINAIKOS BC AKTOR",
+          "away": "PAOK BC",
+          "venue": "TELEKOM CENTER ATHENS",
+          "home_score": null,
+          "away_score": null,
+          "status": "confirmed",
+          "url": "https://www.paobc.gr/en/schedule/",
+          "key": "paobc-stoiximan-gbl-panathinaikos-bc-aktor-paok-bc-1"
+        },
+        {
+          "source": "paobc",
+          "competition": "STOIXIMAN GBL",
+          "round": "",
+          "start": "2027-04-17T21:00:00+00:00",
+          "home": "\u0392\u0399\u039a\u039f\u03a3 \u03a6ALCONS",
+          "away": "PANATHINAIKOS BC AKTOR",
+          "venue": "K.G. IOANNINON \"SIDERIS KARADIMAS\"",
+          "home_score": null,
+          "away_score": null,
+          "status": "confirmed",
+          "url": "https://www.paobc.gr/en/schedule/",
+          "key": "paobc-stoiximan-gbl-alcons-panathinaikos-bc-aktor-1"
+        }
+      ]
     }
   }
 }

@@ -5,11 +5,12 @@ Build an auto-updating iCalendar feed of Panathinaikos AKTOR Athens fixtures.
 Sources (see scripts/sources/):
   * euroleague - official public feed. Authoritative for EuroLeague: real kickoff
     times for the full season, venues, scores. No key, no bot protection.
-  * paobc      - the club site, scraped with a headless browser. Supplies every
-    other competition: Stoiximan GBL, Super Cup, Greek Cup.
+  * paobc      - the club site, fetched as plain HTML. Supplies every other
+    competition: Stoiximan GBL, Super Cup, Greek Cup.
 
-The paobc source is optional. If Playwright is missing or the scrape fails, the
-build logs a warning and continues with EuroLeague rather than shipping nothing.
+The paobc source is optional. If the fetch fails, the build reuses the fixtures
+from the last run where it worked (kept in the state file), logs a warning and
+exits 2 - so subscribers keep their domestic games while the run still goes red.
 
 Output is deterministic: an unchanged fixture list leaves the .ics untouched, so
 the daily cron does not produce empty commits.
@@ -44,25 +45,54 @@ DUPLICATE_WINDOW = timedelta(hours=12)
 # Gathering
 # --------------------------------------------------------------------------- #
 
-def gather(season: str | None, use_paobc: bool) -> tuple[list[dict], list[str]]:
+def gather(
+    season: str | None, use_paobc: bool, last_good: dict | None
+) -> tuple[list[dict], list[str], dict | None]:
+    """
+    Returns (fixtures, problems, paobc_snapshot). The snapshot is what to store as
+    the new last-good paobc data: fresh fixtures on success, else the old one.
+    """
     problems: list[str] = []
 
     fixtures = euroleague.fetch(season)          # fatal if this fails - see main()
     print(f"euroleague: {len(fixtures)} fixtures")
 
+    snapshot = last_good
     if use_paobc:
         try:
             extra = paobc.fetch()
             print(f"paobc: {len(extra)} non-EuroLeague fixtures")
-            fixtures += deduplicate(fixtures, extra)
-        except ImportError:
-            problems.append("Playwright not installed - skipped paobc.gr")
+            serialised = [_serialise(item) for item in extra]
+            # Only restamp when the fixtures differ, or the state file would
+            # change - and get committed - on every single run.
+            if not last_good or last_good.get("fixtures") != serialised:
+                snapshot = {
+                    "fetched": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+                    "fixtures": serialised,
+                }
         except Exception as error:                # noqa: BLE001 - never fail the build on a scrape
-            problems.append(f"paobc.gr scrape failed ({error}) - EuroLeague only")
+            if last_good and last_good.get("fixtures"):
+                extra = [_deserialise(item) for item in last_good["fixtures"]]
+                problems.append(
+                    f"paobc.gr fetch failed ({error}) - reusing {len(extra)} fixtures "
+                    f"from the last good fetch at {last_good.get('fetched', '?')}"
+                )
+            else:
+                extra = []
+                problems.append(f"paobc.gr fetch failed ({error}) - EuroLeague only")
+        fixtures += deduplicate(fixtures, extra)
 
     for problem in problems:
         print(f"WARNING: {problem}", file=sys.stderr)
-    return fixtures, problems
+    return fixtures, problems, snapshot
+
+
+def _serialise(fixture: dict) -> dict:
+    return {**fixture, "start": fixture["start"].isoformat()}
+
+
+def _deserialise(fixture: dict) -> dict:
+    return {**fixture, "start": datetime.fromisoformat(fixture["start"])}
 
 
 def deduplicate(existing: list[dict], candidates: list[dict]) -> list[dict]:
@@ -259,20 +289,8 @@ def main() -> int:
     parser.add_argument("--state", default="docs/.calendar-state.json")
     parser.add_argument("--season", default=None, help="e.g. E2026 (default: current)")
     parser.add_argument("--no-paobc", action="store_true",
-                        help="EuroLeague only; skip the headless-browser scrape")
+                        help="EuroLeague only; skip the club-site fetch")
     args = parser.parse_args()
-
-    try:
-        fixtures, problems = gather(args.season, use_paobc=not args.no_paobc)
-    except Exception as error:                    # noqa: BLE001
-        # Never overwrite a good calendar with a broken one.
-        print(f"ERROR: could not build fixture list: {error}", file=sys.stderr)
-        return 1
-
-    events = [to_event(fixture) for fixture in fixtures]
-    if not events:
-        print("ERROR: no events, refusing to write", file=sys.stderr)
-        return 1
 
     output_path = pathlib.Path(args.output)
     state_path = pathlib.Path(args.state)
@@ -285,10 +303,30 @@ def main() -> int:
         except json.JSONDecodeError:
             state = {}
     previous = state.get("events", {})
+    last_good = state.get("last_good", {}).get("paobc")
+
+    try:
+        fixtures, problems, paobc_snapshot = gather(
+            args.season, use_paobc=not args.no_paobc, last_good=last_good
+        )
+    except Exception as error:                    # noqa: BLE001
+        # Never overwrite a good calendar with a broken one.
+        print(f"ERROR: could not build fixture list: {error}", file=sys.stderr)
+        return 1
+
+    events = [to_event(fixture) for fixture in fixtures]
+    if not events:
+        print("ERROR: no events, refusing to write", file=sys.stderr)
+        return 1
 
     # SEQUENCE only moves for events that genuinely changed - that is what makes
     # a calendar client revise an already-synced entry instead of ignoring it.
-    sequences, new_state, changed = {}, {}, []
+    sequences, changed = {}, []
+    # Keep history for events missing from this run. If a source drops out and
+    # later comes back, its events must resume their old SEQUENCE - restarting
+    # at 0 would go backwards, and clients may then ignore their updates.
+    current_uids = {event["uid"] for event in events}
+    new_state = {uid: entry for uid, entry in previous.items() if uid not in current_uids}
     for event in events:
         uid = event["uid"]
         current = fingerprint(event)
@@ -314,7 +352,13 @@ def main() -> int:
     # reschedule would go out at SEQUENCE:0 - the same value subscribers already
     # hold, which some clients take as "nothing to see here". Comparing the event
     # map (not the timestamp) keeps this from producing a commit every day.
-    state_changed = previous != new_state or not state_path.exists()
+    # Warnings are compared too, so a failure (or recovery) is always recorded.
+    state_changed = (
+        previous != new_state
+        or last_good != paobc_snapshot
+        or state.get("warnings", []) != problems
+        or not state_path.exists()
+    )
 
     # Exit 2 means "calendar written, but a source was skipped". The workflow
     # turns that into a failed run so a silently degraded feed gets noticed
@@ -338,6 +382,7 @@ def main() -> int:
                     "updated": datetime.now(timezone.utc).isoformat(),
                     "warnings": problems,
                     "events": new_state,
+                    "last_good": {"paobc": paobc_snapshot} if paobc_snapshot else {},
                 },
                 indent=2,
             ),

@@ -18,11 +18,10 @@ Calendar and reschedules, venue changes and final scores arrive on their own.
 Locally:
 
 ```bash
-pip install -r requirements.txt
-playwright install chromium
-
 python3 scripts/build_calendar.py              # all competitions
-python3 scripts/build_calendar.py --no-paobc   # EuroLeague only, no browser needed
+python3 scripts/build_calendar.py --no-paobc   # EuroLeague only
+
+# Standard library only - nothing to install.
 ```
 
 ## Two sources, on purpose
@@ -30,7 +29,7 @@ python3 scripts/build_calendar.py --no-paobc   # EuroLeague only, no browser nee
 | Source | Covers | How |
 | --- | --- | --- |
 | `sources/euroleague.py` | EuroLeague | Official public JSON feed, no API key, standard library only |
-| `sources/paobc.py` | Stoiximan GBL, Super Cup, Greek Cup | Scrapes paobc.gr with headless Chromium |
+| `sources/paobc.py` | Stoiximan GBL, Super Cup, Greek Cup | Plain HTML fetch of paobc.gr, standard library only |
 
 EuroLeague games come from the official feed rather than the club site because the feed is simply
 better data: all 38 rounds carry real kickoff times, venues, addresses and live scores. On
@@ -40,16 +39,18 @@ Those placeholder rows are detected and skipped.
 
 The club site is still needed because it is the only place that lists the domestic competitions.
 
-### Why the scraper needs a browser
+### No browser, and no pretending to be one
 
-paobc.gr sits behind a JavaScript proof-of-work challenge. A plain HTTP request returns a `503`
-"Verifying your browser…" page, so `requests` and `urllib` both come back with nothing. Chromium
-runs the challenge script the way any visitor's browser does and the real HTML follows. The workflow
-caches the browser binary, so most runs spend only a few seconds on it.
+paobc.gr has a "Verifying your browser…" bot challenge aimed at browser-like clients. Until late
+November 2026 headless Chromium could pass it; since then it gets a `403` page that needs a human
+click. A plain request that identifies itself honestly (`pao-calendar/1.0 (+repo URL)`) gets the
+normal page, so that is what the source uses. Spoofing a Chrome User-Agent is exactly what gets
+challenged - don't.
 
-If Playwright is missing or the scrape fails, the build **logs a warning and carries on** with
-EuroLeague rather than shipping an empty calendar. The warning is also recorded in
-`docs/.calendar-state.json`.
+If the fetch fails (challenge page, HTTP error, no cards), the build **reuses the paobc fixtures from
+the last good fetch**, stored under `last_good` in `docs/.calendar-state.json`, and exits 2 so the
+run goes red. Subscribers keep their domestic games; you get a failed run to look at. The warning is
+recorded in the state file too.
 
 ### Heads-up on current coverage
 
@@ -87,14 +88,14 @@ Write a module in `scripts/sources/` with a `fetch()` returning the dict shape d
 changes.
 
 `esake.gr` is worth knowing about: it serves plain HTML with no bot protection, so a Greek League
-source could use `urllib` alone and avoid the browser entirely — once its fixture list is published.
+source could use `urllib` alone, and it publishes domestic results, which paobc.gr never shows.
 
 ## Files
 
 ```
 scripts/build_calendar.py    merge, format, render, commit-avoidance
 scripts/sources/euroleague.py  official feed (stdlib only)
-scripts/sources/paobc.py       club site (Playwright)
+scripts/sources/paobc.py       club site (stdlib only)
 .github/workflows/           twice-daily cron + auto-commit
 docs/index.html              subscribe page served by Pages
 docs/panathinaikos.ics       generated feed
