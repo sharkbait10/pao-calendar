@@ -150,6 +150,10 @@ def _parse_card(card: str) -> dict | None:
 
     stadium = STADIUM_RE.search(card)
     home_score, away_score = _parse_scores(card)
+    # The site prints "00:00" for games whose tip-off is not fixed yet.
+    time_known = bool(re.match(r"\d{1,2}[:.]\d{2}", _text(date_match.group(2)))) and not re.match(
+        r"0?0[:.]00$", _text(date_match.group(2))
+    )
 
     return {
         "source": "paobc",
@@ -161,7 +165,8 @@ def _parse_card(card: str) -> dict | None:
         "venue": _text(stadium.group(1)) if stadium else "",
         "home_score": home_score,
         "away_score": away_score,
-        "status": "confirmed",
+        "status": "confirmed" if time_known else "tentative",
+        "all_day": not time_known,
         "url": "https://www.paobc.gr/en/schedule/",
     }
 

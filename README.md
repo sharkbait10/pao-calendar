@@ -24,20 +24,28 @@ python3 scripts/build_calendar.py --no-paobc   # EuroLeague only
 # Standard library only - nothing to install.
 ```
 
-## Two sources, on purpose
+## Three sources, on purpose
 
 | Source | Covers | How |
 | --- | --- | --- |
 | `sources/euroleague.py` | EuroLeague | Official public JSON feed, no API key, standard library only |
-| `sources/paobc.py` | Stoiximan GBL, Super Cup, Greek Cup | Plain HTML fetch of paobc.gr, standard library only |
+| `sources/esake.py` | Stoiximan GBL (authoritative), with results | Plain HTML from esake.gr, the league's own site |
+| `sources/paobc.py` | Super Cup, Greek Cup; GBL only as a fallback | Plain HTML from paobc.gr, the club site |
 
-EuroLeague games come from the official feed rather than the club site because the feed is simply
-better data: all 38 rounds carry real kickoff times, venues, addresses and live scores. On
-paobc.gr only the next ~9 games have real dates — everything from November onward currently renders
-with the page's publish timestamp (`Monday, 21 Sep 2026 14:06`), no venue and no opponent name.
-Those placeholder rows are detected and skipped.
+EuroLeague games come from the official feed: all 38 rounds carry real kickoff times, venues and
+live scores. GBL games come from esake.gr, the league's own site, which has official tip-off times
+and **final scores** - paobc.gr never shows scores. paobc.gr is still needed for the Super Cup and
+Greek Cup, which esake.gr does not cover.
 
-The club site is still needed because it is the only place that lists the domestic competitions.
+esake.gr lists the Super Cup among its GBL games with nothing telling it apart, and prints team
+names in Greek even on `/en/`. So each esake game is matched to the paobc fixture for the same game
+(same day, same home/away) and takes its UID, its competition label and the English team names
+from it. Matches are remembered in `esake_map` in the state file, so a later time change can't break
+them.
+
+Games whose tip-off isn't fixed yet (esake shows only a date, paobc prints `00:00`) are published as
+**all-day events** marked tentative, not as games at midnight. They turn into timed events, with a
+SEQUENCE bump, once the league sets the time.
 
 ### No browser, and no pretending to be one
 
@@ -52,12 +60,12 @@ the last good fetch**, stored under `last_good` in `docs/.calendar-state.json`, 
 run goes red. Subscribers keep their domestic games; you get a failed run to look at. The warning is
 recorded in the state file too.
 
-### Heads-up on current coverage
+### Known: the run is red while paobc.gr blocks GitHub
 
-At the time of writing, the 2026-27 Greek League, Super Cup and Greek Cup fixtures have not been
-published yet — not on paobc.gr, and not on esake.gr. So today the calendar contains the 38
-EuroLeague games and the scraper returns zero extra fixtures. That is expected, not a bug: the
-domestic games will appear automatically once the club publishes them.
+Since 2026-11-30 paobc.gr serves GitHub's runners a `403` challenge whatever the User-Agent, while
+the same request from a home connection works. esake.gr is reachable from the runners, so GBL stays
+live. The Super Cup and Greek Cup are frozen at the last good paobc fetch, and every run exits 2
+until paobc.gr can be fetched again (for example from a machine on a home connection).
 
 ## How updates reach subscribers
 
@@ -87,14 +95,14 @@ Write a module in `scripts/sources/` with a `fetch()` returning the dict shape d
 `scripts/sources/__init__.py`, then register it in `gather()` in `build_calendar.py`. Nothing else
 changes.
 
-`esake.gr` is worth knowing about: it serves plain HTML with no bot protection, so a Greek League
-source could use `urllib` alone, and it publishes domestic results, which paobc.gr never shows.
+Greek Cup results would need another source: basket.gr (the federation, EOK).
 
 ## Files
 
 ```
 scripts/build_calendar.py    merge, format, render, commit-avoidance
 scripts/sources/euroleague.py  official feed (stdlib only)
+scripts/sources/esake.py       league site, GBL (stdlib only)
 scripts/sources/paobc.py       club site (stdlib only)
 .github/workflows/           twice-daily cron + auto-commit
 docs/index.html              subscribe page served by Pages
