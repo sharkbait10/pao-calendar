@@ -60,12 +60,16 @@ the last good fetch**, stored under `last_good` in `docs/.calendar-state.json`, 
 run goes red. Subscribers keep their domestic games; you get a failed run to look at. The warning is
 recorded in the state file too.
 
-### Known: the run is red while paobc.gr blocks GitHub
+### Known: paobc.gr blocks GitHub, so the cups run on saved fixtures
 
 Since 2026-11-30 paobc.gr serves GitHub's runners a `403` challenge whatever the User-Agent, while
 the same request from a home connection works. esake.gr is reachable from the runners, so GBL stays
-live. The Super Cup and Greek Cup are frozen at the last good paobc fetch, and every run exits 2
-until paobc.gr can be fetched again (for example from a machine on a home connection).
+live. The Super Cup and Greek Cup are frozen at the last good paobc fetch.
+
+That case alone keeps the run **green**, with a yellow "Running on saved fixtures" warning on the run
+and the message in `warnings` in the state file. Otherwise every run would be red and a real failure
+would hide in the noise. The run still goes **red** if esake.gr or the EuroLeague feed fails, or if
+paobc.gr fails with no saved fixtures to fall back on.
 
 ## How updates reach subscribers
 

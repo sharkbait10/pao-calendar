@@ -23,6 +23,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import os
 import pathlib
 import sys
 from datetime import datetime, timedelta, timezone
@@ -51,12 +52,14 @@ DUPLICATE_WINDOW = timedelta(hours=12)
 
 def gather(
     season: str | None, use_domestic: bool, state: dict
-) -> tuple[list[dict], list[str], dict, dict]:
+) -> tuple[list[dict], list[str], list[str], dict, dict]:
     """
-    Returns (fixtures, problems, last_good, esake_map) - the last two are what to
-    store in the state file for the next run.
+    Returns (fixtures, problems, notices, last_good, esake_map). Problems turn the
+    run red; notices are only logged and recorded. The last two are what to store
+    in the state file for the next run.
     """
     problems: list[str] = []
+    notices: list[str] = []
     last_good = dict(state.get("last_good", {}))
     esake_map = state.get("esake_map", {"keys": {}, "teams": {}})
 
@@ -64,21 +67,36 @@ def gather(
     print(f"euroleague: {len(fixtures)} fixtures")
 
     if use_domestic:
-        club = fetch_with_fallback("paobc", "paobc.gr", paobc.fetch, last_good, problems)
+        # paobc.gr blocks GitHub's runners (since 2026-11-30) and now only adds
+        # the cups, so running on its saved fixtures is a notice, not a red run -
+        # otherwise every run is red and a real failure (esake breaking) hides in
+        # the noise. With nothing saved to fall back on it is still a problem.
+        club = fetch_with_fallback(
+            "paobc", "paobc.gr", paobc.fetch, last_good, problems, notices=notices
+        )
         league = fetch_with_fallback("esake", "esake.gr", esake.fetch, last_good, problems)
         domestic, esake_map = merge_esake(league, club, esake_map)
         fixtures += deduplicate(fixtures, domestic)
 
     for problem in problems:
         print(f"WARNING: {problem}", file=sys.stderr)
-    return fixtures, problems, last_good, esake_map
+    for notice in notices:
+        print(f"NOTICE: {notice}", file=sys.stderr)
+        if os.environ.get("GITHUB_ACTIONS") == "true":
+            # Yellow annotation on the run summary, so a green run still says so.
+            print(f"::warning title=Running on saved fixtures::{notice}")
+    return fixtures, problems, notices, last_good, esake_map
 
 
-def fetch_with_fallback(name, label, fetcher, last_good: dict, problems: list[str]) -> list[dict]:
+def fetch_with_fallback(
+    name, label, fetcher, last_good: dict, problems: list[str],
+    notices: list[str] | None = None,
+) -> list[dict]:
     """
     Run one optional source. On failure fall back to the fixtures from the last
     run where it worked, so a blocked site freezes its games instead of deleting
-    them. Either way a failure lands in `problems`, which turns the run red.
+    them. A failure lands in `problems`, which turns the run red - unless
+    `notices` is given and saved fixtures were reused, then it goes there.
     Updates `last_good` in place.
     """
     previous = last_good.get(name)
@@ -87,7 +105,7 @@ def fetch_with_fallback(name, label, fetcher, last_good: dict, problems: list[st
     except Exception as error:                    # noqa: BLE001 - never fail the build on a scrape
         if previous and previous.get("fixtures"):
             restored = [_deserialise(item) for item in previous["fixtures"]]
-            problems.append(
+            (problems if notices is None else notices).append(
                 f"{label} fetch failed ({error}) - reusing {len(restored)} fixtures "
                 f"from the last good fetch at {previous.get('fetched', '?')}"
             )
@@ -405,7 +423,7 @@ def main() -> int:
     previous = state.get("events", {})
 
     try:
-        fixtures, problems, last_good, esake_map = gather(
+        fixtures, problems, notices, last_good, esake_map = gather(
             args.season, use_domestic=not args.no_paobc, state=state
         )
     except Exception as error:                    # noqa: BLE001
@@ -456,13 +474,14 @@ def main() -> int:
         previous != new_state
         or state.get("last_good", {}) != last_good
         or state.get("esake_map", {"keys": {}, "teams": {}}) != esake_map
-        or state.get("warnings", []) != problems
+        or state.get("warnings", []) != problems + notices
         or not state_path.exists()
     )
 
     # Exit 2 means "calendar written, but a source was skipped". The workflow
     # turns that into a failed run so a silently degraded feed gets noticed
-    # instead of sitting there missing a whole competition.
+    # instead of sitting there missing a whole competition. Notices (paobc.gr
+    # running on its saved fixtures) do not count; see gather().
     exit_code = 2 if problems else 0
 
     if not calendar_changed and not state_changed:
@@ -480,7 +499,7 @@ def main() -> int:
             json.dumps(
                 {
                     "updated": datetime.now(timezone.utc).isoformat(),
-                    "warnings": problems,
+                    "warnings": problems + notices,
                     "events": new_state,
                     "last_good": last_good,
                     "esake_map": esake_map,
