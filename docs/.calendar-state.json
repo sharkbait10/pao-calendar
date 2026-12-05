@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-01T12:40:30.267060+00:00",
+  "updated": "2026-12-05T04:27:30.653887+00:00",
   "warnings": [
     "paobc.gr fetch failed (paobc.gr served its bot challenge (HTTP 403)) - reusing 27 fixtures from the last good fetch at 2026-12-01T12:39:15+00:00"
   ],
@@ -73,8 +73,8 @@
       "sequence": 1
     },
     "E2026_203@paobc-calendar": {
-      "fingerprint": "c713138a4240fffa",
-      "sequence": 2
+      "fingerprint": "73acc8de3104c025",
+      "sequence": 3
     },
     "E2026_193@paobc-calendar": {
       "fingerprint": "4c573f63b45eb376",
@@ -97,8 +97,8 @@
       "sequence": 1
     },
     "E2026_146@paobc-calendar": {
-      "fingerprint": "f571eb05697b413a",
-      "sequence": 2
+      "fingerprint": "89f113d0af605e90",
+      "sequence": 3
     },
     "E2026_135@paobc-calendar": {
       "fingerprint": "ecf732dae77c4274",
