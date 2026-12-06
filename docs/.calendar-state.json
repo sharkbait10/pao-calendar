@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-05T04:27:30.653887+00:00",
+  "updated": "2026-12-06T14:30:00.299083+00:00",
   "warnings": [
     "paobc.gr fetch failed (paobc.gr served its bot challenge (HTTP 403)) - reusing 27 fixtures from the last good fetch at 2026-12-01T12:39:15+00:00"
   ],
@@ -193,8 +193,8 @@
       "sequence": 1
     },
     "paobc-stoiximan-gbl-mykonos-betsson-bc-panathinaikos-bc-aktor-1@paobc-calendar": {
-      "fingerprint": "cc7dd4028635fd3f",
-      "sequence": 1
+      "fingerprint": "36b141f01fd0b258",
+      "sequence": 2
     },
     "paobc-stoiximan-gbl-panathinaikos-bc-aktor-iraklis-bc-1@paobc-calendar": {
       "fingerprint": "9f497f2017d27935",
@@ -677,7 +677,7 @@
       ]
     },
     "esake": {
-      "fetched": "2026-12-01T12:39:16+00:00",
+      "fetched": "2026-12-06T14:30:00+00:00",
       "fixtures": [
         {
           "key": "esake-43A0A50E",
@@ -851,8 +851,8 @@
           "home": "\u039c\u03a5\u039a\u039f\u039d\u039f\u03a3 Betsson BC",
           "away": "\u03a0\u0391\u039d\u0391\u0398\u0397\u039d\u0391\u03aa\u039a\u039f\u03a3 AKTOR",
           "venue": "\u039a.\u0393. \u00ab\u03a0\u0391\u039d. \u03a7\u0391\u039d\u0399\u03a9\u03a4\u0397\u03a3\u00bb \u0391\u039d\u03a9 \u039c\u0395\u03a1\u0391 \u039c\u03a5\u039a\u039f\u039d\u039f\u03a5",
-          "home_score": null,
-          "away_score": null,
+          "home_score": 72,
+          "away_score": 89,
           "status": "confirmed",
           "url": "https://www.esake.gr/en/action/EsakegameView?idgame=65757E7F&mode=3",
           "esake_game": "65757E7F",
