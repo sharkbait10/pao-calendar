@@ -1,7 +1,7 @@
 {
-  "updated": "2026-12-18T02:29:11.743818+00:00",
+  "updated": "2026-12-18T11:26:48.565029+00:00",
   "warnings": [
-    "paobc.gr fetch failed (<urlopen error timed out>) - reusing 27 fixtures from the last good fetch at 2026-12-01T12:39:15+00:00"
+    "paobc.gr fetch failed (paobc.gr served its bot challenge (HTTP 403)) - reusing 27 fixtures from the last good fetch at 2026-12-01T12:39:15+00:00"
   ],
   "events": {
     "E2026_376@paobc-calendar": {
