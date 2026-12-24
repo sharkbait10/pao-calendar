@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-22T03:57:55.106777+00:00",
+  "updated": "2026-12-24T03:26:03.147071+00:00",
   "warnings": [
     "paobc.gr fetch failed (paobc.gr served its bot challenge (HTTP 403)) - reusing 27 fixtures from the last good fetch at 2026-12-01T12:39:15+00:00"
   ],
@@ -81,8 +81,8 @@
       "sequence": 1
     },
     "E2026_187@paobc-calendar": {
-      "fingerprint": "85482b1564c25c75",
-      "sequence": 1
+      "fingerprint": "03f5e69a1f119fb3",
+      "sequence": 2
     },
     "E2026_179@paobc-calendar": {
       "fingerprint": "8c0d2ad1832d4a8c",
