@@ -25,10 +25,12 @@ import re
 import sys
 import unicodedata
 import urllib.error
-import urllib.request
+
 from collections import Counter, defaultdict
 from datetime import datetime, timezone
 from zoneinfo import ZoneInfo
+
+from . import _net
 
 ATHENS = ZoneInfo("Europe/Athens")
 BASE = "https://www.paobc.gr/en/schedule/"
@@ -78,10 +80,9 @@ def fetch(skip_competitions: tuple[str, ...] = ("EUROLEAGUE",)) -> list[dict]:
 
 
 def _get(url: str) -> str | None:
-    request = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
+    """Page text, or None for the 404 that marks the end of the listing."""
     try:
-        with urllib.request.urlopen(request, timeout=TIMEOUT_S) as response:
-            return response.read().decode("utf-8", errors="replace")
+        return _net.read_url(url, USER_AGENT, timeout=TIMEOUT_S)
     except urllib.error.HTTPError as error:
         if error.code == 404 and url != BASE:
             return None
@@ -89,6 +90,10 @@ def _get(url: str) -> str | None:
         if "Verifying your browser" in body:
             raise RuntimeError(f"paobc.gr served its bot challenge (HTTP {error.code})") from None
         raise RuntimeError(f"paobc.gr HTTP {error.code} for {url}") from None
+    except (TimeoutError, urllib.error.URLError, OSError) as error:
+        # Reached only after _net has exhausted its retries. Reported as
+        # unreachable so a blip never reads like a parser or markup failure.
+        raise RuntimeError(f"paobc.gr unreachable after retries ({error})") from None
 
 
 def _parse_pages(pages: list[str], skip_competitions: tuple[str, ...]) -> list[dict]:

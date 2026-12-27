@@ -25,9 +25,11 @@ from __future__ import annotations
 import html
 import re
 import urllib.error
-import urllib.request
+
 from datetime import datetime, timezone
 from zoneinfo import ZoneInfo
+
+from . import _net
 
 ATHENS = ZoneInfo("Europe/Athens")
 TEAM_ID = "00000001"     # Panathinaikos on esake.gr
@@ -63,12 +65,14 @@ def _text(value: str) -> str:
 
 def fetch() -> list[dict]:
     """Every listed game of the current season. Raises on any fetch/parse failure."""
-    request = urllib.request.Request(URL, headers={"User-Agent": USER_AGENT})
     try:
-        with urllib.request.urlopen(request, timeout=TIMEOUT_S) as response:
-            page = response.read().decode("utf-8", errors="replace")
+        page = _net.read_url(URL, USER_AGENT, timeout=TIMEOUT_S)
     except urllib.error.HTTPError as error:
         raise RuntimeError(f"esake.gr HTTP {error.code}") from None
+    except (TimeoutError, urllib.error.URLError, OSError) as error:
+        # Reached only after _net has already retried; a bare timeout used to
+        # escape as a raw urllib error and read like a crash in the log.
+        raise RuntimeError(f"esake.gr unreachable after retries ({error})") from None
 
     fixtures = parse(page)
     if not fixtures:

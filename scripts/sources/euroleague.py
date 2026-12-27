@@ -9,8 +9,9 @@ times for the whole season, plus venues, addresses and live scores.
 from __future__ import annotations
 
 import json
-import urllib.request
 from datetime import datetime, timezone
+
+from . import _net
 
 TEAM_CODE = "PAN"
 TIMEOUT = 30
@@ -33,9 +34,9 @@ def current_season_code(today: datetime | None = None) -> str:
 def fetch(season: str | None = None) -> list[dict]:
     season = season or current_season_code()
     url = FEED_URL.format(season=season, team=TEAM_CODE)
-    request = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
-    with urllib.request.urlopen(request, timeout=TIMEOUT) as response:
-        payload = json.loads(response.read().decode("utf-8"))
+    # Retried on transient failures: this source is fatal to the whole build, so
+    # a single blip here would mean no calendar at all rather than a degraded one.
+    payload = json.loads(_net.read_url(url, USER_AGENT, timeout=TIMEOUT))
 
     games = payload.get("data") or []
     if not games:
