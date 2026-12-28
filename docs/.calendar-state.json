@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-27T11:53:24.956458+00:00",
+  "updated": "2026-12-28T02:55:15.005021+00:00",
   "warnings": [
     "paobc.gr fetch failed (paobc.gr served its bot challenge (HTTP 403)) - reusing 27 fixtures from the last good fetch at 2026-12-01T12:39:15+00:00"
   ],
@@ -205,8 +205,8 @@
       "sequence": 2
     },
     "paobc-stoiximan-gbl-paok-bc-panathinaikos-bc-aktor-1@paobc-calendar": {
-      "fingerprint": "1989bf6593ca9599",
-      "sequence": 1
+      "fingerprint": "f32ed694dadd8e62",
+      "sequence": 2
     },
     "paobc-stoiximan-gbl-panathinaikos-bc-aktor-olympiacos-piraeus-1@paobc-calendar": {
       "fingerprint": "a09768cbfb8852fd",
@@ -677,7 +677,7 @@
       ]
     },
     "esake": {
-      "fetched": "2026-12-22T03:57:55+00:00",
+      "fetched": "2026-12-28T02:55:15+00:00",
       "fixtures": [
         {
           "key": "esake-43A0A50E",
@@ -905,8 +905,8 @@
           "home": "\u03a0\u0391\u039f\u039a",
           "away": "\u03a0\u0391\u039d\u0391\u0398\u0397\u039d\u0391\u03aa\u039a\u039f\u03a3 AKTOR",
           "venue": "PAOK SPORTS ARENA",
-          "home_score": null,
-          "away_score": null,
+          "home_score": 75,
+          "away_score": 76,
           "status": "confirmed",
           "url": "https://www.esake.gr/en/action/EsakegameView?idgame=5E50B000&mode=3",
           "esake_game": "5E50B000",
